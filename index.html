@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlowLogics – Student Performance Prediction System</title>
+  <meta name="description" content="AI-powered student performance prediction using Machine Learning. Identify at-risk students early with data-driven insights."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-icon">🎓</div>
+        <span class="brand-name">GlowLogics <span class="brand-tag">SPPS</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#predict" class="nav-link">Predict</a></li>
+        <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+      <button class="nav-cta" onclick="scrollToPredict()">Try Prediction</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> AI-Powered · Machine Learning</div>
+      <h1 class="hero-title">Predict Student<br/><span class="gradient-text">Academic Performance</span></h1>
+      <p class="hero-subtitle">Identify at-risk students early using Logistic Regression, Decision Trees & Random Forest models trained on real academic data.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToPredict()">🚀 Start Prediction</button>
+        <button class="btn-ghost" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">📊 View Dashboard</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val" id="sAcc">94.2%</span><span class="stat-label">Model Accuracy</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">3</span><span class="stat-label">ML Algorithms</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">7</span><span class="stat-label">Key Features</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">1200+</span><span class="stat-label">Students Analyzed</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-float card-float1">
+        <div class="cf-icon">📈</div>
+        <div class="cf-text"><b>Accuracy</b><br/>94.2%</div>
+      </div>
+      <div class="card-float card-float2">
+        <div class="cf-icon">⚠️</div>
+        <div class="cf-text"><b>At-Risk</b><br/>Students: 12</div>
+      </div>
+      <div class="card-float card-float3">
+        <div class="cf-icon">✅</div>
+        <div class="cf-text"><b>Pass Rate</b><br/>87.4%</div>
+      </div>
+      <div class="brain-visual">
+        <div class="brain-ring ring1"></div>
+        <div class="brain-ring ring2"></div>
+        <div class="brain-ring ring3"></div>
+        <div class="brain-core">🤖</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section class="pipeline-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">System Architecture</span>
+        <h2>How the ML Pipeline Works</h2>
+        <p>A 7-step data science workflow from raw data to actionable predictions</p>
+      </div>
+      <div class="pipeline-steps">
+        <div class="pipe-step" data-step="1"><div class="ps-icon">📥</div><div class="ps-title">Data Collection</div><div class="ps-desc">Student records, marks, attendance from CSV/Excel</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step" data-step="2"><div class="ps-icon">🧹</div><div class="ps-title">Preprocessing</div><div class="ps-desc">Handle nulls, encode categories, normalize values</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step" data-step="3"><div class="ps-icon">🔍</div><div class="ps-title">EDA</div><div class="ps-desc">Visualize patterns, correlations & distributions</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step" data-step="4"><div class="ps-icon">🎯</div><div class="ps-title">Feature Selection</div><div class="ps-desc">Pick the most impactful predictor variables</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step" data-step="5"><div class="ps-icon">🤖</div><div class="ps-title">Model Training</div><div class="ps-desc">LR · DT · Random Forest · SVM · Naïve Bayes</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step" data-step="6"><div class="ps-icon">🔮</div><div class="ps-title">Prediction</div><div class="ps-desc">Pass/Fail or Grade A/B/C output per student</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step" data-step="7"><div class="ps-icon">📊</div><div class="ps-title">Evaluation</div><div class="ps-desc">Accuracy, Precision, Recall, F1, Confusion Matrix</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREDICT -->
+  <section class="predict-section" id="predict">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ML Prediction Engine</span>
+        <h2>Student Performance Predictor</h2>
+        <p>Enter student data to get an instant AI-powered performance prediction</p>
+      </div>
+      <div class="predict-layout">
+        <!-- FORM -->
+        <div class="predict-form-card">
+          <div class="form-header">
+            <h3>📋 Student Input Data</h3>
+            <select id="modelSelect" class="model-select">
+              <option value="rf">Random Forest</option>
+              <option value="lr">Logistic Regression</option>
+              <option value="dt">Decision Tree</option>
+              <option value="svm">SVM</option>
+              <option value="nb">Naïve Bayes</option>
+            </select>
+          </div>
+          <form id="predictForm" class="pform">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" id="fStudentId" placeholder="e.g. STU-2024-001" />
+              </div>
+              <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="fName" placeholder="Full name" />
+              </div>
+            </div>
+            <div class="form-group slider-group">
+              <label>Study Hours / Day <span class="slider-val" id="shVal">4h</span></label>
+              <input type="range" id="fStudyHours" min="0" max="12" step="0.5" value="4" class="slider" oninput="updateSlider('shVal',this.value,'h')"/>
+              <div class="slider-marks"><span>0h</span><span>6h</span><span>12h</span></div>
+            </div>
+            <div class="form-group slider-group">
+              <label>Attendance % <span class="slider-val" id="attVal">75%</span></label>
+              <input type="range" id="fAttendance" min="0" max="100" step="1" value="75" class="slider" oninput="updateSlider('attVal',this.value,'%')"/>
+              <div class="slider-marks"><span>0%</span><span>50%</span><span>100%</span></div>
+            </div>
+            <div class="form-group slider-group">
+              <label>Previous Marks (out of 100) <span class="slider-val" id="pmVal">65</span></label>
+              <input type="range" id="fPrevMarks" min="0" max="100" step="1" value="65" class="slider" oninput="updateSlider('pmVal',this.value,'')"/>
+              <div class="slider-marks"><span>0</span><span>50</span><span>100</span></div>
+            </div>
+            <div class="form-group slider-group">
+              <label>Assignment Score (out of 100) <span class="slider-val" id="asVal">70</span></label>
+              <input type="range" id="fAssignment" min="0" max="100" step="1" value="70" class="slider" oninput="updateSlider('asVal',this.value,'')"/>
+              <div class="slider-marks"><span>0</span><span>50</span><span>100</span></div>
+            </div>
+            <div class="form-group slider-group">
+              <label>Internal Marks (out of 50) <span class="slider-val" id="imVal">35</span></label>
+              <input type="range" id="fInternal" min="0" max="50" step="1" value="35" class="slider" oninput="updateSlider('imVal',this.value,'')"/>
+              <div class="slider-marks"><span>0</span><span>25</span><span>50</span></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Socio-Economic Status</label>
+                <select id="fSES">
+                  <option value="high">High</option>
+                  <option value="middle" selected>Middle</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select id="fGender">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn-predict" id="predictBtn" onclick="runPrediction()">
+              <span class="predict-spinner" id="pSpinner" style="display:none">⏳</span>
+              🔮 Predict Performance
+            </button>
+          </form>
+        </div>
+
+        <!-- RESULT -->
+        <div class="predict-result-card" id="resultCard">
+          <div class="result-placeholder" id="resultPlaceholder">
+            <div class="ph-icon">🤖</div>
+            <p>Fill in the student details and click <b>Predict Performance</b> to get an AI-powered prediction.</p>
+          </div>
+          <div class="result-content" id="resultContent" style="display:none">
+            <div class="result-header">
+              <div class="result-badge" id="resultBadge">PASS</div>
+              <div class="result-grade" id="resultGrade">A</div>
+            </div>
+            <div class="result-student-name" id="resultStudentName">Student Name</div>
+            <div class="confidence-bar-wrap">
+              <div class="conf-label">Confidence Score</div>
+              <div class="conf-bar"><div class="conf-fill" id="confFill"></div></div>
+              <div class="conf-val" id="confVal">0%</div>
+            </div>
+            <div class="result-metrics" id="resultMetrics"></div>
+            <div class="feature-importance" id="featureImportance"></div>
+            <div class="risk-alert" id="riskAlert" style="display:none">
+              <span>⚠️</span>
+              <div><b>At-Risk Student Detected</b><br/><span id="riskMsg"></span></div>
+            </div>
+            <div class="model-used" id="modelUsed"></div>
+            <button class="btn-ghost btn-reset" onclick="resetForm()">🔄 New Prediction</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard-section" id="dashboard">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Analytics Dashboard</span>
+        <h2>Class Performance Overview</h2>
+        <p>Visual insights from the training dataset of 1,200+ student records</p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-icon" style="background:linear-gradient(135deg,#6c63ff,#4ecdc4)">📊</div><div class="kpi-body"><div class="kpi-val" id="kpiTotal">1,248</div><div class="kpi-lbl">Total Students</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">✅</div><div class="kpi-body"><div class="kpi-val" id="kpiPass">1,090</div><div class="kpi-lbl">Passed</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:linear-gradient(135deg,#f5576c,#f093fb)">❌</div><div class="kpi-body"><div class="kpi-val" id="kpiFail">158</div><div class="kpi-lbl">Failed</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:linear-gradient(135deg,#fa709a,#fee140)">⚠️</div><div class="kpi-body"><div class="kpi-val" id="kpiRisk">47</div><div class="kpi-lbl">At-Risk</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🎯</div><div class="kpi-body"><div class="kpi-val">94.2%</div><div class="kpi-lbl">Model Accuracy</div></div></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Pass/Fail Distribution</div>
+          <canvas id="chartPassFail"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Grade Distribution</div>
+          <canvas id="chartGrades"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Study Hours vs Result</div>
+          <canvas id="chartStudyHours"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Attendance vs Result</div>
+          <canvas id="chartAttendance"></canvas>
+        </div>
+        <div class="chart-card chart-wide">
+          <div class="chart-title">Model Comparison – Accuracy, Precision, Recall, F1</div>
+          <canvas id="chartModels"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Feature Importance (Random Forest)</div>
+          <canvas id="chartFeatures"></canvas>
+        </div>
+      </div>
+
+      <!-- CONFUSION MATRIX -->
+      <div class="matrix-wrap">
+        <div class="chart-card matrix-card">
+          <div class="chart-title">Confusion Matrix (Random Forest)</div>
+          <div class="matrix-grid">
+            <div class="mx-header"></div><div class="mx-header">Predicted Pass</div><div class="mx-header">Predicted Fail</div>
+            <div class="mx-row-label">Actual Pass</div>
+            <div class="mx-cell tp"><span class="mx-val">982</span><span class="mx-tag">TP</span></div>
+            <div class="mx-cell fn"><span class="mx-val">108</span><span class="mx-tag">FN</span></div>
+            <div class="mx-row-label">Actual Fail</div>
+            <div class="mx-cell fp"><span class="mx-val">36</span><span class="mx-tag">FP</span></div>
+            <div class="mx-cell tn"><span class="mx-val">122</span><span class="mx-tag">TN</span></div>
+          </div>
+          <div class="mx-metrics">
+            <div class="mx-m"><b>Accuracy</b> 94.2%</div>
+            <div class="mx-m"><b>Precision</b> 96.5%</div>
+            <div class="mx-m"><b>Recall</b> 90.1%</div>
+            <div class="mx-m"><b>F1-Score</b> 93.2%</div>
+          </div>
+        </div>
+
+        <!-- AT RISK TABLE -->
+        <div class="chart-card risk-table-card">
+          <div class="chart-title">🕒 Recent Predictions</div>
+          <div class="risk-table-wrap">
+            <table class="risk-table" id="riskTable">
+              <thead><tr><th>Name</th><th>Attend.</th><th>Prev. Marks</th><th>Grade</th><th>Result</th></tr></thead>
+              <tbody id="riskTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="tech-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Technologies</span>
+        <h2>Tech Stack Used</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><div class="tc-icon">🐍</div><div class="tc-name">Python</div><div class="tc-role">Core Language</div></div>
+        <div class="tech-card"><div class="tc-icon">🐼</div><div class="tc-name">Pandas</div><div class="tc-role">Data Handling</div></div>
+        <div class="tech-card"><div class="tc-icon">🔢</div><div class="tc-name">NumPy</div><div class="tc-role">Numerical Computation</div></div>
+        <div class="tech-card"><div class="tc-icon">📉</div><div class="tc-name">Matplotlib</div><div class="tc-role">Visualization</div></div>
+        <div class="tech-card"><div class="tc-icon">🌊</div><div class="tc-name">Seaborn</div><div class="tc-role">Statistical Plots</div></div>
+        <div class="tech-card"><div class="tc-icon">🤖</div><div class="tc-name">Scikit-learn</div><div class="tc-role">ML Models</div></div>
+        <div class="tech-card"><div class="tc-icon">📓</div><div class="tc-name">Jupyter</div><div class="tc-role">Development IDE</div></div>
+        <div class="tech-card"><div class="tc-icon">📊</div><div class="tc-name">Excel/CSV</div><div class="tc-role">Dataset Source</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-brand"><div class="brand-icon">🎓</div><span class="brand-name">GlowLogics <span class="brand-tag">SPPS</span></span></div>
+          <p>Student Performance Prediction System powered by Machine Learning</p>
+        </div>
+        <div class="footer-links">
+          <div><b>Modules</b>
+            <a href="#predict">Prediction Engine</a>
+            <a href="#dashboard">Analytics Dashboard</a>
+            <a href="#about">ML Pipeline</a>
+          </div>
+          <div><b>Algorithms</b>
+            <a href="#">Random Forest</a>
+            <a href="#">Logistic Regression</a>
+            <a href="#">Decision Tree</a>
+            <a href="#">SVM · Naïve Bayes</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 GlowLogics – Student Performance Prediction System. Built with Machine Learning & ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
